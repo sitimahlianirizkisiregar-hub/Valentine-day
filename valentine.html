@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Special for My Valentine ❤️</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --pink: #ff4d6d;
+        --bg: #fff0f3;
+        --dark-pink: #c9184a;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--bg);
+        font-family: "Quicksand", sans-serif;
+        padding: 20px;
+        box-sizing: border-box;
+      }
+
+      .card {
+        background: white;
+        padding: 30px;
+        border-radius: 30px;
+        box-shadow: 0 15px 40px rgba(255, 77, 109, 0.25);
+        z-index: 10;
+        width: 100%;
+        max-width: 400px;
+        text-align: center;
+        border: 2px solid #ffccd5;
+        position: relative;
+        transition: all 0.5s ease;
+      }
+
+      h1 {
+        font-family: "Dancing Script", cursive;
+        color: var(--pink);
+        font-size: 36px;
+        margin-bottom: 10px;
+      }
+      p {
+        color: #555;
+        font-size: 16px;
+      }
+
+      .img-display {
+        width: 100%;
+        max-width: 250px;
+        height: 250px;
+        border-radius: 20px;
+        object-fit: cover;
+        border: 5px solid var(--pink);
+        margin: 0 auto 15px;
+        display: block;
+        animation: fadeIn 0.6s ease;
+      }
+
+      /* EFEK GOYANG UNTUK BUKET & AMPLOP */
+      .shake-anim {
+        animation: shake 2s infinite ease-in-out;
+      }
+
+      @keyframes shake {
+        0%,
+        100% {
+          transform: rotate(-3deg);
+        }
+        50% {
+          transform: rotate(3deg);
+        }
+      }
+
+      .btn-container {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        align-items: center;
+        margin-top: 20px;
+      }
+
+      button {
+        font-family: "Quicksand", sans-serif;
+        padding: 14px 30px;
+        border: none;
+        border-radius: 50px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.4s;
+      }
+
+      .next-btn {
+        background: linear-gradient(45deg, var(--pink), var(--dark-pink));
+        color: white;
+        width: 220px;
+      }
+      .back-btn {
+        background: #fdf2f4;
+        color: #a37b82;
+        width: 150px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      #noBtn {
+        background: #adb5bd;
+        color: white;
+        width: 100px;
+      }
+
+      #envelope-wrapper {
+        display: none;
+        margin-top: 20px;
+        width: 100%;
+      }
+
+      .envelope {
+        width: 160px;
+        height: 110px;
+        background: #ff758f;
+        position: relative;
+        margin: 20px auto;
+        cursor: pointer;
+        border-radius: 0 0 8px 8px;
+      }
+
+      .envelope::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        border-left: 80px solid transparent;
+        border-right: 80px solid transparent;
+        border-top: 60px solid var(--pink);
+        transform-origin: top;
+        transition: 0.5s;
+        z-index: 10;
+      }
+
+      .envelope.open::before {
+        transform: rotateX(180deg);
+      }
+
+      .letter {
+        width: 100%;
+        background: #fff;
+        padding: 25px;
+        box-sizing: border-box;
+        display: none;
+        font-size: 14px;
+        color: #333;
+        line-height: 1.8;
+        text-align: left;
+        border-radius: 15px;
+        border: 1px solid #eee;
+        margin-top: 20px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        animation: slideDown 0.8s ease forwards;
+      }
+
+      @keyframes slideDown {
+        from {
+          opacity: 0;
+          transform: translateY(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .heart {
+        position: fixed;
+        top: -10%;
+        color: var(--pink);
+        font-size: 20px;
+        z-index: 1;
+        animation: fall linear forwards;
+      }
+      @keyframes fall {
+        to {
+          transform: translateY(110vh) rotate(360deg);
+        }
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: scale(0.9);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <audio id="loveSong" loop>
+      <source
+        src="https://www.bensound.com/bensound-music/bensound-love.mp3"
+        type="audio/mpeg"
+      />
+    </audio>
+
+    <div class="card">
+      <div id="step1" class="step">
+        <h1>Haii Honey ✨</h1>
+        <p>Will you be my Valentine?</p>
+        <div
+          style="
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+          "
+        >
+          <button class="next-btn" style="width: auto" onclick="showStep(2)">
+            YES
+          </button>
+          <button id="noBtn" onmouseover="moveNo()">NO</button>
+        </div>
+      </div>
+
+      <div id="step2" class="step" style="display: none">
+        <img src="cintaku.jpeg" class="img-display" alt="Foto Kita" />
+        <p style="font-weight: 600">Cintaku Sayangku Gantengku.</p>
+        <div class="btn-container">
+          <button class="next-btn" onclick="showStep(3)">
+            Aku ada hadiah buat ayang 🎁
+          </button>
+          <button class="back-btn" onclick="showStep(1)">← Backk</button>
+        </div>
+      </div>
+
+      <div id="step3" class="step" style="display: none">
+        <img
+          src="buket.jpeg"
+          class="img-display shake-anim"
+          style="border: none; border-radius: 50%"
+        />
+        <p style="font-style: italic; font-weight: 600">
+          Hadiah berharga buat cintaku
+        </p>
+        <div class="btn-container">
+          <button class="next-btn" onclick="showStep(4)">
+            Buka Suratnya ya 💌
+          </button>
+          <button class="back-btn" onclick="showStep(2)">← Backk</button>
+        </div>
+      </div>
+
+      <div id="step4" class="step" style="display: none">
+        <h1 style="font-size: 28px">A Little Letter</h1>
+        <div id="envelope-wrapper" style="display: block">
+          <div
+            class="envelope shake-anim"
+            id="envelope"
+            onclick="openLetter()"
+          ></div>
+          <div class="letter" id="theLetter">
+            <strong style="color: var(--dark-pink); font-size: 16px"
+              >For Love,</strong
+            ><br /><br />
+            Makasi ya sayang uda selalu ada buat aku, maaf kalau aku belum bisa
+            jadi yang terbaik buat kamu. <br /><br />
+            Selalu sama aku terus ya sayang, bingung mau bilang apa. Apapun itu
+            aku tetap sayang ayangg.<br /><br />
+            I LOVE YOU SO MUCH BABY 🫶🏻<br /><br />
+            MUAMUAMUAMUAMUAMUA 😽<br /><br />
+            <center><strong>Happy Valentine's Day ❤️</strong></center>
+          </div>
+        </div>
+        <p
+          id="instruction"
+          style="font-size: 12px; color: #999; margin-top: 10px"
+        >
+          (Klik amplop untuk membuka surat)
+        </p>
+        <button class="back-btn" onclick="showStep(3)">← Backk</button>
+      </div>
+    </div>
+
+    <script>
+      function moveNo() {
+        const btn = document.getElementById("noBtn");
+        btn.style.position = "fixed";
+        btn.style.left =
+          Math.random() * (window.innerWidth - btn.offsetWidth) + "px";
+        btn.style.top =
+          Math.random() * (window.innerHeight - btn.offsetHeight) + "px";
+      }
+
+      function showStep(n) {
+        document
+          .querySelectorAll(".step")
+          .forEach((s) => (s.style.display = "none"));
+        document.getElementById("step" + n).style.display = "block";
+        if (n === 2) {
+          document.getElementById("loveSong").play();
+          if (!window.heartInterval)
+            window.heartInterval = setInterval(createHeart, 300);
+        }
+        if (n !== 4) {
+          document.getElementById("envelope").classList.remove("open");
+          document.getElementById("envelope").classList.add("shake-anim"); // Kembalikan goyang saat ditutup
+          document.getElementById("theLetter").style.display = "none";
+          document.getElementById("instruction").style.display = "block";
+        }
+      }
+
+      function openLetter() {
+        const env = document.getElementById("envelope");
+        const lettr = document.getElementById("theLetter");
+        const inst = document.getElementById("instruction");
+
+        env.classList.remove("shake-anim"); // Berhenti goyang saat dibuka
+        env.classList.add("open");
+        setTimeout(() => {
+          lettr.style.display = "block";
+          inst.style.display = "none";
+        }, 500);
+      }
+
+      function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = Math.random() * 2 + 3 + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+      }
+    </script>
+  </body>
+</html>
